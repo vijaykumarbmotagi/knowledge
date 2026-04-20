@@ -1,0 +1,38 @@
+<div class="list-container">
+    <section class="list-header">
+        <div class="header-actions">
+            <button type="button" class="btn btnGrp1">
+                KNOWLEDGE BASE <span class="btn1-bg">3940</span>
+            </button>
+            <button type="button" class="btn btnGrp2">
+                KNOWLEDGE GRAPH <span class="btn2-bg">3940</span>
+            </button>
+        </div>
+
+        <div class="header-controls">
+            <div class="search-field">
+                <input type="search" placeholder="Search flows, tests or tags" />
+                <button type="button" aria-label="Search">🔍</button>
+            </div>
+            <button type="button" class="btn btn-filter">Filter</button>
+        </div>
+    </section>
+
+    <section class="list-tabs">
+        <nav class="tabs" aria-label="Page sections">
+            <button type="button" class="tab">My Workspace</button>
+            <button type="button" class="tab">Team Workspace</button>
+            <button type="button" class="tab active">Published</button>
+        </nav>
+    </section>
+
+    <section class="list-content">
+        <div class="cards-grid">
+            <app-card
+                *ngFor="let card of cardItems"
+                [item]="card"
+                (actionClicked)="onCardSelected($event)">
+            </app-card>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,36 @@
+<article
+  class="card"
+  [class.card-action]="item.action"
+  [class.clickable]="item.action"
+  (click)="handleClick()"
+  role="button"
+  [attr.aria-pressed]="item.action"
+>
+  <ng-container *ngIf="item.action; else detailCard">
+    <div class="card-action-icon">+</div>
+    <div class="card-action-label">{{ item.title }}</div>
+  </ng-container>
+
+  <ng-template #detailCard>
+    <div class="card-header">
+      <span class="card-title">{{ item.title }}</span>
+      <span class="card-favorite" *ngIf="item.favorite">❤</span>
+    </div>
+
+    <div class="card-stats">
+      <div class="stat-pill">
+        <span class="stat-label">Health</span>
+        <strong>{{ item.healthValue }}</strong>
+      </div>
+      <div class="stat-pill" [class.negative]="item.status === 'critical'">
+        <span class="stat-label">Coverage</span>
+        <strong>{{ item.coverageValue }}</strong>
+      </div>
+    </div>
+
+    <div class="card-meta">
+      <span>{{ item.totalCases }} Total Test Cases</span>
+      <span class="card-updated">Last Updated on {{ item.updated }}</span>
+    </div>
+  </ng-template>
+</article>

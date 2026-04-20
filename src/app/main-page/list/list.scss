@@ -1,0 +1,160 @@
+.list-header,
+.list-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.list-header {
+  width: 100%;
+  padding: 0.75rem 0;
+}
+
+.header-actions,
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn {
+  border: none;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: filter 0.2s ease;
+}
+
+.btn:hover {
+  filter: brightness(0.92);
+}
+
+.btn-primary {
+  background: #0a75ff;
+  color: #fff;
+  padding: 0.85rem 1.25rem;
+}
+
+.btn-secondary {
+  background: #eef2ff;
+  color: #1f2937;
+  padding: 0.85rem 1.25rem;
+}
+
+.btn-filter {
+  background: #f3f4f6;
+  color: #111827;
+  padding: 0.85rem 1.15rem;
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-right: 0.5rem;
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 1.1rem;
+}
+
+.search-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 0.85rem;
+  padding: 0.2rem 0.65rem;
+  min-width: 280px;
+}
+
+.search-field input {
+  border: none;
+  outline: none;
+  width: 100%;
+  padding: 0.75rem 0;
+  font-size: 0.95rem;
+  color: #111827;
+  background: transparent;
+}
+
+.search-field button {
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.list-tabs {
+  width: 100%;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.tab {
+  border: none;
+  background: transparent;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  color: #4b5563;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.tab.active {
+  background: #eef2ff;
+  color: #1d4ed8;
+}
+
+.list-content {
+  width: 100%;
+}
+
+.btnGrp1 {
+    padding: 10px;
+    background-color: #fff3f3;
+    border-radius: 20px;
+    border: 0.5px solid #cacaca;
+}
+
+.btn1-bg {
+    background-color: #3D455B;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.75rem;
+    color: #fff;
+}
+
+.btnGrp2 {
+    padding: 10px;
+    background-color: #fd346e;
+    border-radius: 20px;
+}
+
+.btn2-bg {
+    background-color: #cf0841;
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.75rem;
+    color: #fff;
+}
+
+.list-container {
+    padding: 2rem;
+}
+
+.cards-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}

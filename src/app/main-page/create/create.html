@@ -1,0 +1,198 @@
+<section class="create-shell">
+  <!-- Stepper Header -->
+  <div class="stepper-header">
+    <mat-horizontal-stepper #stepper="matHorizontalStepper" class="custom-stepper" linear="false">
+      <mat-step *ngFor="let step of steps; let i = index">
+        <ng-template matStepLabel>
+          <div class="step-label-wrapper">
+            <span class="step-number">{{ i + 1 }}</span>
+            <div class="step-text">
+              <span class="step-label">{{ step.label }}</span>
+            </div>
+          </div>
+        </ng-template>
+        <div></div>
+      </mat-step>
+    </mat-horizontal-stepper>
+  </div>
+
+  <!-- Main Content Area -->
+  <div class="content-wrapper">
+    <!-- Left Sidebar - Only visible on first step -->
+    <aside class="sidebar" *ngIf="currentStep === 1">
+      <div class="sidebar-content">
+        <div class="sidebar-section">
+          <h3 class="sidebar-label">Knowledge Graph Name :</h3>
+          <p class="sidebar-title">Claims_Extraction_Baseline</p>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="sidebar-label">Summary</h3>
+          <p class="sidebar-description">Lorem ipsum dolor sit amet consectetur. Dictum amet feugiat dignissim mesuada. Amet malesuada pede elementum.</p>
+        </div>
+
+        <div class="sidebar-section">
+          <h3 class="sidebar-label">Tags</h3>
+          <div class="tags-list">
+            <span class="tag">Tag 1</span>
+            <span class="tag">Tag 2</span>
+            <span class="tag">Tag 2</span>
+            <span class="tag">Tag 2</span>
+            <span class="tag">Tag 2</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="step-content" [ngSwitch]="currentStep">
+        <!-- Step 1: Associate Context -->
+        <div *ngSwitchCase="1" class="step-view">
+          <div class="content-header">
+            <h2>Associate Context</h2>
+          </div>
+          <p class="content-description">Due to multiple data source to build a comprehensive knowledge graph of your application context.</p>
+
+          <div class="context-sections">
+            <div class="context-item">
+              <span class="context-label">ADD SOURCES</span>
+              <div class="context-icon">📁</div>
+            </div>
+            <div class="context-item">
+              <span class="context-label">LOCAL FILES</span>
+              <div class="context-icon">📄</div>
+            </div>
+            <div class="context-item">
+              <span class="context-label">KNOWLEDGE BASE</span>
+              <div class="context-icon">📚</div>
+            </div>
+            <div class="context-item">
+              <span class="context-label">WM REQ</span>
+              <div class="context-icon">📋</div>
+            </div>
+            <div class="context-item">
+              <span class="context-label">WM TCM</span>
+              <div class="context-icon">📊</div>
+            </div>
+            <div class="context-item">
+              <span class="context-label">CODE REPO</span>
+              <div class="context-icon">💻</div>
+            </div>
+          </div>
+
+          <div class="quick-links">
+            <h3>Quick Links</h3>
+            <div class="links-grid">
+              <a href="#" class="quick-link">🔗 Jira</a>
+              <a href="#" class="quick-link">🔗 Confluence</a>
+              <a href="#" class="quick-link">☁️ Sharepoint</a>
+              <a href="#" class="quick-link">👥 Teams</a>
+              <a href="#" class="quick-link">☁️ Azure</a>
+            </div>
+          </div>
+
+          <div class="selected-context">
+            <h3>SELECTED CONTEXT</h3>
+            <div class="context-item-card">
+              <span class="item-icon">📁</span>
+              <div class="item-info">
+                <p class="item-name">Pension_V1</p>
+                <p class="item-meta">Local Files/12 MB</p>
+              </div>
+              <button class="remove-btn">🗑️</button>
+            </div>
+
+            <div class="context-item-card">
+              <span class="item-icon">🔗</span>
+              <div class="item-info">
+                <p class="item-name">Jira/Story-44</p>
+                <p class="item-meta">Atlassian Claims workflow Enhancements</p>
+              </div>
+              <input type="text" class="item-input" placeholder="Lorem ipsum dolor sit amet consectetur. Tempus feugiat in neque.">
+              <button class="action-btn confirm">✓</button>
+              <button class="action-btn cancel">✕</button>
+            </div>
+
+            <div class="context-item-card">
+              <span class="item-icon">📋</span>
+              <div class="item-info">
+                <p class="item-name">Rules_Manifest</p>
+                <p class="item-meta">Knowledge Base / Latest Version</p>
+              </div>
+              <button class="remove-btn">🗑️</button>
+            </div>
+
+            <div class="add-context-btn">+ Add Additional context</div>
+          </div>
+        </div>
+
+        <!-- Step 2: Baseline KG Graph -->
+        <div *ngSwitchCase="2" class="graph-view">
+          <div class="content-header">
+            <h3>Knowledge Graph Name</h3>
+            <span>Last Updated 10 min ago </span>
+          </div>
+          
+          <div class="dropdown-cont p-10">
+            <div class="dropdown-field">
+              <input type="text" placeholder="Workflows Name" />
+              <button type="button" aria-label="Search"><svg width="10" height="7" viewBox="0 0 10 7" fill="none"
+                  xmlns="http://www.w3.org/2000/svg">
+                  <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M8.78477 0C9.20032 0 9.43452 0.477497 9.18013 0.806087L5.03827 6.15599C4.8381 6.41454 4.44772 6.41454 4.24755 6.15599L0.105686 0.806087C-0.148706 0.477497 0.0854914 0 0.501048 0L8.78477 0Z"
+                    fill="#4E4E5A" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <button type="button" class="btn btnGrp">
+              Workflow <span class="btn-bg">4</span>
+            </button>
+            <button type="button" class="btn btnGrp">
+              Steps <span class="btn-bg">211</span>
+            </button>
+            <button type="button" class="btn btnGrp">
+             Rules <span class="btn-bg">140</span>
+            </button>
+          </div>
+
+          <div class="graph-panel">
+            <ng-diagram class="diagram-canvas" [model]="diagramModel" (nodeClick)="onNodeClick($event)">
+
+              <!-- Custom Node Template -->
+              <ng-template let-node>
+                <div
+                  class="node-box"
+                  [ngClass]="{
+                    'highlight-node': node.data?.highlighted,
+                    'dim-node': node.data && !node.data.highlighted
+                  }"
+                >
+                  {{ node.data.label }}
+                </div>
+              </ng-template>
+
+            </ng-diagram>
+          </div>
+        </div>
+
+        <!-- Step 3-5: Placeholder -->
+        <div *ngSwitchDefault class="step-view">
+          <div class="content-header">
+            <h2>{{ steps[currentStep - 1]?.label }}</h2>
+          </div>
+          <p class="content-description">Content for step {{ currentStep }}</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="action-row">
+    <button mat-button class="btn secondary" type="button" (click)="goToList()">Cancel</button>
+    <button mat-flat-button color="primary" class="btn primary" type="button" (click)="nextStep()" [disabled]="isLastStep">Next</button>
+  </div>
+</section>
